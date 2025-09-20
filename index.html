@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>bmi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f4f4;
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        h1 {
+            background-color: #222;
+            color: #fff;
+            text-align: center;
+            padding: 20px;
+            font-size: 28px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        #left {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        h2#bmi {
+            font-size: 24px;
+            color: #fff;
+            background-color: #e74c3c;
+            padding: 20px 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            max-width: 500px;
+        }
+
+        footer {
+            background-color: #111;
+            color: #ccc;
+            text-align: center;
+            padding: 15px;
+            font-size: 14px;
+            box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.2);
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 22px;
+                padding: 15px;
+            }
+
+            h2#bmi {
+                font-size: 18px;
+                padding: 15px 20px;
+            }
+
+            footer {
+                font-size: 12px;
+                padding: 10px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+    <h1>Kilo Olcme</h1>
+    <div id="left">
+        <h2 id="bmi"></h2>
+    </div>
+    <footer>
+        <p>Design By Murad @2025</p>
+    </footer>
+
+    <script>
+        let boy = prompt('Boyunuzu Daxil Edin');
+        let ceki = prompt('Cekinizi daxil edin');
+
+        let bmi = ceki / (boy * boy);
+        let normal = 25 * (boy * boy);
+        let netice = document.getElementById('bmi');
+        console.log(bmi);
+
+
+        if (bmi < 18) {
+            netice.innerHTML = 'Siz ceki azligindan eziyet cekirsiniz'
+        }
+        else if (bmi < 20) {
+            netice.innerHTML = 'Sizin cekiniz azdir lakin saglamlig ucun zererli degil'
+        }
+        else if (bmi < 26) {
+            netice.innerHTML = 'Sizin cekiniz normaldir tebrikler !!!'
+        }
+        else if (bmi < 28) {
+            netice.innerHTML = 'Sizin artiq cekiniz var'
+        }
+        else if (bmi < 31) {
+            netice.innerHTML = 'Siz 1-ci dereceli artiq cekiden ezyet cekirsiz'
+        }
+        else if (bmi < 36) {
+            netice.innerHTML = 'Siz 2-ci dereceli artiq cekiden ezyet cekirsiz'
+        }
+        else if (bmi < 41) {
+            netice.innerHTML = 'Siz 3-cu dereceli artiq cekiden ezyet cekirsiz'
+        }
+        else {
+            netice.innerHTML = 'Sizin basinizda problem var bu qeder yemey yiyeller ay qaqas'
+        }
+
+
+    </script>
+</body>
+
+</html>
